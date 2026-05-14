@@ -178,11 +178,13 @@ import { useAuth } from '../stores/auth.js'
 import { useArticles } from '../stores/articles.js'
 import { useBookmarks } from '../stores/bookmarks.js'
 import { useComments } from '../stores/comments.js'
+import { useToast } from '../plugins/toast.js'
 
 const { user } = useAuth()
 const { allArticles, getLikeCount, deleteArticle, getUserLikedArticles } = useArticles()
 const { getUserBookmarkIds, getBookmarkCount } = useBookmarks()
 const { getCommentCount } = useComments()
+const { warning } = useToast()
 
 const activeTab = ref('articles')
 
@@ -227,6 +229,7 @@ function formatDate(dateStr) {
 function handleDelete(id) {
   if (confirm('Are you sure you want to delete this article? This cannot be undone.')) {
     deleteArticle(id)
+    warning('Article deleted.')
   }
 }
 </script>

@@ -71,7 +71,6 @@
             </div>
 
             <p v-if="serverError" class="server-error" role="alert">{{ serverError }}</p>
-            <p v-if="successMsg" class="server-success" role="status">{{ successMsg }}</p>
 
             <div class="form-actions">
               <RouterLink :to="'/article/' + route.params.id" class="btn-secondary" style="width:auto;">Cancel</RouterLink>
@@ -91,18 +90,19 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuth } from '../stores/auth.js'
 import { useArticles } from '../stores/articles.js'
+import { useToast } from '../plugins/toast.js'
 
 const route = useRoute()
 const router = useRouter()
 const { user } = useAuth()
 const { getById, updateArticle } = useArticles()
+const { success, error: toastError } = useToast()
 
 const categories = ['Technology', 'Environment', 'Health', 'Science']
 
 const form = reactive({ title: '', category: '', content: '' })
 const errors = reactive({ title: '', category: '', content: '' })
 const serverError = ref('')
-const successMsg = ref('')
 const submitting = ref(false)
 
 const article = computed(() => getById(route.params.id))
@@ -152,7 +152,6 @@ function validate() {
 
 async function submit() {
   serverError.value = ''
-  successMsg.value = ''
   if (!validate()) return
   submitting.value = true
   try {
@@ -161,9 +160,10 @@ async function submit() {
       content: form.content.trim(),
       category: form.category
     })
-    successMsg.value = 'Article updated successfully!'
-    setTimeout(() => router.push({ name: 'ArticleDetail', params: { id: route.params.id } }), 800)
+    success('Article updated successfully!')
+    router.push({ name: 'ArticleDetail', params: { id: route.params.id } })
   } catch (e) {
+    toastError('Something went wrong. Please try again.')
     serverError.value = 'Something went wrong. Please try again.'
   } finally {
     submitting.value = false

@@ -185,11 +185,13 @@ import { useRouter } from 'vue-router'
 import { useAuth } from '../stores/auth.js'
 import { useArticles } from '../stores/articles.js'
 import { useBookmarks } from '../stores/bookmarks.js'
+import { useToast } from '../plugins/toast.js'
 
 const router = useRouter()
 const { user, isLoggedIn } = useAuth()
 const { allArticles, getLikeCount, isLikedBy, toggleLike, deleteArticle } = useArticles()
 const { isBookmarked, toggleBookmark } = useBookmarks()
+const { success, info, warning } = useToast()
 
 const PER_PAGE = 6
 const searchQuery = ref('')
@@ -270,12 +272,18 @@ function handleLike(id) {
 function handleDelete(id) {
   if (confirm('Are you sure you want to delete this article?')) {
     deleteArticle(id)
+    warning('Article deleted.')
   }
 }
 
 function handleBookmark(id) {
   if (!isLoggedIn.value) { router.push({ name: 'Login' }); return }
   toggleBookmark(id, user.value.id)
+  if (isBookmarked(id, user.value.id)) {
+    success('Saved to bookmarks!')
+  } else {
+    info('Removed from bookmarks.')
+  }
 }
 
 function readingTime(content) {

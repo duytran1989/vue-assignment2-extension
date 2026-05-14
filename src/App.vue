@@ -97,6 +97,9 @@
     <RouterView :key="$route.path" />
   </Transition>
 
+  <!-- ToastContainer uses Teleport internally — renders to <body> -->
+  <ToastContainer />
+
   <footer class="footer">
     <div class="container footer__inner">
       <p class="footer__copy">© 2025 Horizon News. Built with Vue 3 + Vite.</p>
@@ -110,10 +113,13 @@ import { RouterLink, RouterView, useRouter } from 'vue-router'
 import { useAuth } from './stores/auth.js'
 import { useBookmarks } from './stores/bookmarks.js'
 import { useTheme } from './stores/theme.js'
+import { useToast } from './plugins/toast.js'
+import ToastContainer from './components/ToastContainer.vue'
 
 const { user, isLoggedIn, logout } = useAuth()
 const { getBookmarkCount } = useBookmarks()
 const { isDark, toggleTheme } = useTheme()
+const { success } = useToast()
 const router = useRouter()
 
 const scrolled = ref(false)
@@ -126,9 +132,11 @@ onMounted(() => window.addEventListener('scroll', onScroll))
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 function handleLogout() {
+  const username = user.value?.username
   logout()
   mobileOpen.value = false
   router.push('/')
+  success(`Goodbye, @${username}! You've been signed out.`)
 }
 </script>
 

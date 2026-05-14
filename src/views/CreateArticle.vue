@@ -79,10 +79,12 @@ import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '../stores/auth.js'
 import { useArticles } from '../stores/articles.js'
+import { useToast } from '../plugins/toast.js'
 
 const router = useRouter()
 const { user } = useAuth()
 const { createArticle } = useArticles()
+const { success, error: toastError } = useToast()
 
 const categories = ['Technology', 'Environment', 'Health', 'Science']
 
@@ -131,8 +133,10 @@ async function submit() {
       user.value.id,
       user.value.username
     )
+    success('Article published successfully!')
     router.push({ name: 'ArticleDetail', params: { id: article.id } })
   } catch (e) {
+    toastError('Something went wrong. Please try again.')
     serverError.value = 'Something went wrong. Please try again.'
   } finally {
     submitting.value = false
