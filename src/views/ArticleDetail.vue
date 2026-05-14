@@ -75,6 +75,7 @@ import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { useAuth } from '../stores/auth.js'
 import { useArticles } from '../stores/articles.js'
 import { useBookmarks } from '../stores/bookmarks.js'
+import { useToast } from '../plugins/toast.js'
 import CommentSection from '../components/CommentSection.vue'
 
 const route = useRoute()
@@ -82,6 +83,7 @@ const router = useRouter()
 const { user, isLoggedIn } = useAuth()
 const { getById, getLikeCount, isLikedBy, toggleLike, deleteArticle } = useArticles()
 const { isBookmarked, toggleBookmark } = useBookmarks()
+const { success, info } = useToast()
 
 const article = computed(() => getById(route.params.id))
 const likeCount = computed(() => getLikeCount(route.params.id))
@@ -115,11 +117,18 @@ function handleLike() {
 function handleBookmark() {
   if (!isLoggedIn.value) { router.push({ name: 'Login' }); return }
   toggleBookmark(route.params.id, user.value.id)
+  // isBookmarked.value now reflects the NEW state after the toggle
+  if (isBookmarked.value) {
+    success('Article saved to bookmarks!')
+  } else {
+    info('Removed from bookmarks.')
+  }
 }
 
 function handleDelete() {
   if (!confirm('Are you sure you want to delete this article? This cannot be undone.')) return
   deleteArticle(article.value.id)
+  success('Article deleted.')
   router.push({ name: 'News' })
 }
 </script>

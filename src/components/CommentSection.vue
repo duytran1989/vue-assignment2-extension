@@ -81,6 +81,7 @@ import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAuth } from '../stores/auth.js'
 import { useComments } from '../stores/comments.js'
+import { useToast } from '../plugins/toast.js'
 
 const props = defineProps({
   articleId: { type: [String, Number], required: true }
@@ -88,6 +89,7 @@ const props = defineProps({
 
 const { user, isLoggedIn } = useAuth()
 const { getArticleComments, addComment, deleteComment } = useComments()
+const { success } = useToast()
 
 const commentText = ref('')
 const commentError = ref('')
@@ -119,6 +121,7 @@ async function handleSubmit() {
   addComment(props.articleId, commentText.value, user.value)
   commentText.value = ''
   submitting.value = false
+  success('Comment posted!')
 }
 
 function handleDelete(commentId) {

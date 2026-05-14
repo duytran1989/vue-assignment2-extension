@@ -60,10 +60,12 @@
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuth } from '../stores/auth.js'
+import { useToast } from '../plugins/toast.js'
 
 const router = useRouter()
 const route = useRoute()
 const { login } = useAuth()
+const { success } = useToast()
 
 const form = reactive({ email: '', password: '' })
 const errors = reactive({ email: '', password: '' })
@@ -93,7 +95,8 @@ async function submit() {
   if (!validate()) return
   submitting.value = true
   try {
-    login(form.email, form.password)
+    const session = login(form.email, form.password)
+    success(`Welcome back, @${session.username}!`)
     const redirect = route.query.redirect || '/news'
     router.push(redirect)
   } catch (e) {
