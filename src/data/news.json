@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "date": "2025-05-01",
+    "title": "Vue 3.5 Released with Major Performance Improvements",
+    "content": "The Vue.js core team has announced the release of Vue 3.5, featuring significant rendering optimizations and a new reactivity system that reduces memory usage by up to 56%.",
+    "category": "Technology"
+  },
+  {
+    "id": 2,
+    "date": "2025-04-28",
+    "title": "Global Climate Summit Reaches Historic Agreement",
+    "content": "World leaders gathered in Geneva have signed a landmark climate accord committing to net-zero emissions by 2045, with binding annual review mechanisms and financial support for developing nations.",
+    "category": "Environment"
+  },
+  {
+    "id": 3,
+    "date": "2025-04-25",
+    "title": "New Study Links Exercise to Improved Cognitive Function",
+    "content": "Researchers at Stanford University have published findings showing that just 30 minutes of moderate aerobic exercise three times a week can improve memory recall and executive function by up to 20%.",
+    "category": "Health"
+  },
+  {
+    "id": 4,
+    "date": "2025-04-22",
+    "title": "SpaceX Successfully Launches Next-Gen Starship",
+    "content": "SpaceX completed the sixth test flight of its fully reusable Starship rocket, achieving a successful landing of both the Super Heavy booster and the upper stage vehicle for the first time simultaneously.",
+    "category": "Science"
+  },
+  {
+    "id": 5,
+    "date": "2025-04-18",
+    "title": "AI Model Achieves Breakthrough in Protein Folding",
+    "content": "A new artificial intelligence system developed by DeepMind has predicted the structure of over 200 million previously unknown proteins, opening new avenues for drug discovery and biotechnology research.",
+    "category": "Technology"
+  },
+  {
+    "id": 6,
+    "date": "2025-04-15",
+    "title": "Record-Breaking Renewable Energy Output in Europe",
+    "content": "European energy grids recorded their highest-ever share of renewable electricity last week, with wind and solar accounting for over 72% of total generation across the continent.",
+    "category": "Environment"
+  },
+  {
+    "id": 7,
+    "date": "2025-04-12",
+    "title": "WHO Declares End to Mpox Emergency Status",
+    "content": "The World Health Organization has officially downgraded the mpox outbreak from a global health emergency, citing dramatically reduced case counts and high vaccination coverage in affected regions.",
+    "category": "Health"
+  },
+  {
+    "id": 8,
+    "date": "2025-04-10",
+    "title": "James Webb Telescope Discovers Water on Exoplanet",
+    "content": "NASA's James Webb Space Telescope has confirmed the presence of liquid water on the surface of a distant exoplanet 120 light-years away, marking a significant step in the search for extraterrestrial life.",
+    "category": "Science"
+  },
+  {
+    "id": 9,
+    "date": "2025-04-07",
+    "title": "Open Source AI Framework Tops 100K GitHub Stars",
+    "content": "LangChain, the open source framework for building applications with large language models, has surpassed 100,000 stars on GitHub, becoming one of the fastest-growing developer tools in history.",
+    "category": "Technology"
+  },
+  {
+    "id": 10,
+    "date": "2025-04-04",
+    "title": "Amazon Rainforest Sees Deforestation Drop by 50%",
+    "content": "New satellite data released by Brazil's space research institute shows that deforestation in the Amazon rainforest fell by 50% in the first quarter of 2025 compared to the same period last year.",
+    "category": "Environment"
+  },
+  {
+    "id": 11,
+    "date": "2025-04-01",
+    "title": "Mediterranean Diet Shown to Reduce Heart Disease Risk",
+    "content": "A 10-year longitudinal study involving over 25,000 participants has confirmed that consistent adherence to a Mediterranean diet reduces the risk of cardiovascular disease by 30% in adults over 50.",
+    "category": "Health"
+  },
+  {
+    "id": 12,
+    "date": "2025-03-28",
+    "title": "CERN Announces Plans for Next-Generation Particle Collider",
+    "content": "Scientists at CERN have unveiled designs for the Future Circular Collider, a 91-kilometre ring beneath the Swiss-French border that will be the most powerful particle accelerator ever built.",
+    "category": "Science"
+  },
+  {
+    "id": 13,
+    "date": "2025-03-24",
+    "title": "Quantum Computing Startup Raises $500M in Series C",
+    "content": "PsiQuantum, a quantum computing company based in Palo Alto, has closed a $500 million Series C funding round, valuing the company at over $3 billion and accelerating its path to a fault-tolerant quantum computer.",
+    "category": "Technology"
+  },
+  {
+    "id": 14,
+    "date": "2025-03-20",
+    "title": "Arctic Sea Ice Extent Reaches Record Low for March",
+    "content": "Scientists monitoring polar ice have confirmed that Arctic sea ice extent in March 2025 reached its lowest recorded level for the month, continuing a decade-long trend attributed to rising global temperatures.",
+    "category": "Environment"
+  },
+  {
+    "id": 15,
+    "date": "2025-03-17",
+    "title": "Gene Therapy Trial Shows Promise for Sickle Cell Disease",
+    "content": "Clinical trial results published in the New England Journal of Medicine show that a single gene therapy treatment eliminated sickle cell crises in 94% of patients over a two-year follow-up period.",
+    "category": "Health"
+  },
+  {
+    "id": 16,
+    "date": "2025-03-14",
+    "title": "Mars Perseverance Rover Collects 30th Rock Sample",
+    "content": "NASA's Perseverance rover has collected its 30th rock core sample from the Jezero Crater region of Mars, with the cache now containing enough material for the planned Mars Sample Return mission.",
+    "category": "Science"
+  },
+  {
+    "id": 17,
+    "date": "2025-03-10",
+    "title": "Vite 6.0 Ships with Native Module Federation",
+    "content": "The Vite build tool team has shipped version 6.0, introducing native Module Federation support, partial hydration for SSR, and a new plugin API that reduces configuration boilerplate by 40%.",
+    "category": "Technology"
+  },
+  {
+    "id": 18,
+    "date": "2025-03-06",
+    "title": "Pacific Ocean Cleanup Project Removes 10,000 Tonnes of Plastic",
+    "content": "The Ocean Cleanup organization has announced a milestone achievement, having removed more than 10,000 tonnes of plastic waste from the Great Pacific Garbage Patch since the deployment of its System 03 device.",
+    "category": "Environment"
+  },
+  {
+    "id": 19,
+    "date": "2025-03-03",
+    "title": "Sleep Deprivation Linked to Accelerated Brain Aging",
+    "content": "Neuroimaging research from the University of California has found that chronic sleep deprivation of less than six hours per night is associated with brain aging that is up to three years ahead of chronological age.",
+    "category": "Health"
+  },
+  {
+    "id": 20,
+    "date": "2025-02-28",
+    "title": "Astronomers Detect Gravitational Waves from Neutron Star Merger",
+    "content": "An international team of astronomers has detected gravitational waves produced by the merger of two neutron stars approximately 130 million light-years from Earth, providing new insights into the formation of heavy elements.",
+    "category": "Science"
+  },
+  {
+    "id": 21,
+    "date": "2025-02-24",
+    "title": "TypeScript 5.8 Introduces New Utility Types",
+    "content": "Microsoft has released TypeScript 5.8 with several new utility types and improved type narrowing in conditional branches, making it easier to write type-safe code with fewer explicit annotations.",
+    "category": "Technology"
+  },
+  {
+    "id": 22,
+    "date": "2025-02-20",
+    "title": "EU Bans Single-Use Plastics in Food Packaging",
+    "content": "The European Union has enacted sweeping legislation requiring all food and beverage packaging to be free of single-use plastics by 2027, affecting an estimated 80 billion items sold annually across member states.",
+    "category": "Environment"
+  }
+]
